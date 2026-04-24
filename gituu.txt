@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Obstacle Detection System - Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+<div class="container">
+  <div class="left">
+    <h1>Obstacle Detection System</h1>
+    <p>Smart Technology for a Safer World</p>
+  </div>
+
+  <div class="right">
+    <h2>Welcome Back!</h2>
+    <p>Please login to continue</p>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Costimator Tool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <h2>Obstacle Detection System</h2>
+  <div>
+    <a href="#">Home</a>
+    <a href="#">Feedback</a>
+    <a href="#">Costimator Tool</a>
+    <a href="index.html">Logout</a>
+  </div>
+</nav>
+
+<h1 class="title">Costimator Tool</h1>
+<p class="subtitle">Estimate the total cost of components</p>
+
+<div class="main">
+
+  <table id="costTable">
+    <tr>
+      <th>Component</th>
+      <th>Qty</th>
+      <th>Unit Cost (₹)</th>
+      <th>Total (₹)</th>
+    </tr>
+
+    <tr><td>Arduino Uno</td><td><input value="1"></td><td><input value="450"></td><td class="total">450</td></tr>
+    <tr><td>Ultrasonic Sensor</td><td><input value="1"></td><td><input value="120"></td><td class="total">120</td></tr>
+    <tr><td>Buzzer</td><td><input value="1"></td><td><input value="30"></td><td class="total">30</td></tr>
+    <tr><td>LED</td><td><input value="1"></td><td><input value="10"></td><td class="total">10</td></tr>
+    <tr><td>Breadboard</td><td><input value="1"></td><td><input value="80"></td><td class="total">80</td></tr>
+    <tr><td>Jumper Wires</td><td><input value="1"></td><td><input value="40"></td><td class="total">40</td></tr>
+    <tr><td>Power Supply</td><td><input value="1"></td><td><input value="120"></td><td class="total">120</td></tr>
+    <tr><td>Miscellaneous</td><td><input value="1"></td><td><input value="100"></td><td class="total">100</td></tr>
+  </table>
+
+  <div class="side-box">
+    <h3>Total Project Cost</h3>
+    <h1 id="grandTotal">₹950</h1>
+    <button onclick="calculate()">Calculate</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+body {
+  font-family: Arial;
+  margin: 0;
+}
+
+/* LOGIN */
+.login-body {
+  display: flex;
+  height: 100vh;
+}
+
+.container {
+  display: flex;
+  width: 100%;
+}
+
+.left {
+  background: #0a2a5e;
+  color: white;
+  flex: 1;
+  padding: 50px;
+}
+
+.right {
+  flex: 1;
+  padding: 50px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+}
+
+button {
+  padding: 10px;
+  width: 100%;
+  background: #1e5eff;
+  color: white;
+  border: none;
+}
+
+/* NAVBAR */
+nav {
+  background: #0a2a5e;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 20px;
+}
+
+nav a {
+  color: white;
+  margin-left: 15px;
+  text-decoration: none;
+}
+
+/* MAIN */
+.title {
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+}
+
+.main {
+  display: flex;
+  padding: 20px;
+}
+
+/* TABLE */
+table {
+  width: 60%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+
+/* SIDE BOX */
+.side-box {
+  width: 30%;
+  margin-left: 20px;
+  background: #dff0e1;
+  padding: 20px;
+  text-align: center;
+}
+
+function login() {
+  let user = document.getElementById("username").value;
+  let pass = document.getElementById("password").value;
+
+  if (user === "admin" && pass === "1234") {
+    window.location.href = "dashboard.html";
+  } else {
+    alert("Invalid login");
+  }
+}
+
+function calculate() {
+  let table = document.getElementById("costTable");
+  let rows = table.rows;
+  let total = 0;
+
+  for (let i = 1; i < rows.length; i++) {
+    let qty = rows[i].cells[1].children[0].value;
+    let cost = rows[i].cells[2].children[0].value;
+
+    let rowTotal = qty * cost;
+    rows[i].cells[3].innerText = rowTotal;
+
+    total += rowTotal;
+  }
+
+  document.getElementById("grandTotal").innerText = "₹" + total;
+}
